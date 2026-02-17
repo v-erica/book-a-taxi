@@ -1,0 +1,235 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Libre+Franklin:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #0b0d10;
+  --bg-soft: #12161b;
+  --ink: #f8f8f7;
+  --muted: #a4adb8;
+  --line: #2b3138;
+  --accent: #f8c15f;
+  --accent-soft: #ffd98f;
+}
+
+body {
+  font-family: "Libre Franklin", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(248, 193, 95, 0.2), transparent 42%),
+    radial-gradient(circle at 85% 6%, rgba(255, 255, 255, 0.08), transparent 30%),
+    linear-gradient(145deg, #090a0c 0%, #12161b 100%);
+  letter-spacing: 0.01em;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+  background: rgba(9, 10, 12, 0.75);
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 1.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 0.8rem;
+  width: auto;
+  height: auto;
+  z-index: 10;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+}
+
+h1 {
+  margin: 0 0 0.9rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  transition: 200ms ease;
+}
+
+nav a:hover {
+  color: var(--ink);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+main {
+  width: min(960px, 92vw);
+  margin: 2rem auto 3.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(18, 22, 27, 0.9), rgba(10, 12, 15, 0.86));
+  padding: clamp(1.2rem, 3vw, 2.1rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 66ch;
+}
+
+.page-image {
+  width: 100%;
+  max-width: 860px;
+  height: clamp(210px, 36vw, 360px);
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin: 0.45rem 0 1.1rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+  filter: saturate(1.05) contrast(1.04);
+}
+
+ul {
+  margin: 0.75rem 0;
+  padding-left: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  list-style-position: inside;
+}
+
+.cta-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: #16181d;
+  border-radius: 999px;
+  padding: 0.62rem 1.1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.cta-link:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.booking-form {
+  display: grid;
+  gap: 0.52rem;
+  margin-top: 1.2rem;
+  max-width: 620px;
+  width: 100%;
+  text-align: left;
+}
+
+.booking-form label {
+  margin-top: 0.48rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.booking-form input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.7rem 0.75rem;
+}
+
+.booking-form input:focus {
+  outline: 2px solid transparent;
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(248, 193, 95, 0.18);
+}
+
+.booking-form button {
+  margin-top: 0.9rem;
+  background: linear-gradient(135deg, #f4ba52, #ffe3a6);
+  color: #101319;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  filter: brightness(1.05);
+}
+
+.form-error {
+  margin: 0;
+  color: #ff8f8f;
+  font-size: 0.9rem;
+}
+
+.form-success {
+  margin-top: 1rem;
+  padding: 0.8rem 0.9rem;
+  max-width: 620px;
+  border-radius: 10px;
+  border: 1px solid #367f67;
+  background: rgba(38, 86, 70, 0.35);
+  color: #d8ffec;
+}
+
+@media (max-width: 640px) {
+  main {
+    margin-top: 1.25rem;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+  }
+}
